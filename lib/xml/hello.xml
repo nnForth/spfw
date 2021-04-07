@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<hello>
+  <Forth>
+    \ Hello.xml Leo Wong 20 April 2001 +
+    \ XML and Forth greet each other
+    <comment>
+      0 [IF]
+         I owe thanks to:
+            Les Kendall, Chris Jakeman, Jenny Brien
+         for help and inspiration.
+      [THEN]
+    </comment>
+    <colon>
+      : <name>helloXML</name> <stack>( -- )</stack>
+        .&quot; Hello, XML!&quot; ;
+    </colon>
+    <colon>
+      : <name>helloForth</name> <stack>( -- )</stack>
+        .&quot; Hello, Forth!&quot; ;
+    </colon>
+    <colon>
+      : <name>greetings</name> <stack>( -- )</stack>
+        CR helloXML 2 SPACES helloForth ;
+    </colon>
+    <run>greetings</run>
+  </Forth>
+</hello>

@@ -1,0 +1,80 @@
+\ $Id: llog.f,v 1.11 2019/03/27 04:47:25 nncron38 Exp $
+\ Author: Nicholas Nemtsev
+\ Creation time: 2011-03-03 00:08
+
+REQUIRE NPAR: ~nn/lib/options.f
+
+DEBUG? 
+[IF]
+NPAR: LogLevel -log-level 9
+[ELSE]
+NPAR: LogLevel -log-level 3
+[THEN]
+
+0 CONSTANT LL-FATAL
+1 CONSTANT LL-ERROR
+2 CONSTANT LL-WARNING
+3 CONSTANT LL-INFO
+5 CONSTANT LL-VERBOSE
+6 CONSTANT LL-VV
+7 CONSTANT LL-VVV
+8 CONSTANT LL-VVVV
+9 CONSTANT LL-DEBUG
+
+CREATE LOG-LEVEL-NAMES
+        0 C, S" FATAL" S", 0 C,
+        1 C, S" ERROR" S", 0 C,
+        2 C, S" WARNING" S", 0 C,
+        3 C, S" INFO" S", 0 C,
+        5 C, S" VERBOSE" S", 0 C,
+        6 C, S" VV" S", 0 C,
+        7 C, S" VVV" S", 0 C,
+        8 C, S" VVVV" S", 0 C,
+        9 C, S" DEBUG" S", 0 C,
+
+: LOG-LEVEL-NAME ( n -- a u)
+    >R R@ -1 > R@ 10 < AND
+    IF
+       LOG-LEVEL-NAMES
+       BEGIN COUNT R@ - WHILE
+            COUNT 1+ CHARS +
+       REPEAT
+       COUNT 
+    ELSE
+        R@ ABS S>D <# #S R@ SIGN S" UNKNOWN LOG LEVEL:" HOLDS #>
+    THEN
+    RDROP
+;
+
+\ 5 LOG-LEVEL-NAME TYPE CR .S
+\ 10 LOG-LEVEL-NAME TYPE CR .S
+\ -1 LOG-LEVEL-NAME TYPE CR .S
+\ 0 LOG-LEVEL-NAME TYPE CR .S
+\ 3 LOG-LEVEL-NAME TYPE CR .S
+
+
+
+VECT LLOG-DOER
+
+VARIABLE LLOG-MSG-LEVEL
+
+: MSG-LEVEL-NAME LLOG-MSG-LEVEL @ LOG-LEVEL-NAME ;
+
+:NONAME TYPE CR ; TO LLOG-DOER
+
+: LLOG ( a u level -- ) 
+    DUP LLOG-MSG-LEVEL !
+    LogLevel > IF 2DROP EXIT THEN 
+    LLOG-DOER
+;
+
+: LOG-FATAL LL-FATAL LLOG ;
+: LOG-ERROR LL-ERROR LLOG ;
+: LOG-WARNING LL-WARNING LLOG ;
+: LOG-INFO LL-INFO LLOG ;
+: LOG-VERBOSE LL-VERBOSE LLOG ;
+: LOG-VV LL-VV LLOG ;
+: LOG-VVV LL-VVV LLOG ;
+: LOG-VVVV LL-VVVV LLOG ;
+: LOG-DEBUG LL-DEBUG LLOG ;
+

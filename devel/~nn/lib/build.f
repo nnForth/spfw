@@ -1,0 +1,50 @@
+REQUIRE ENV ~nn/lib/win/env.f
+REQUIRE TIME@ ~nn/lib/win/sys/time.f
+REQUIRE S>NUM ~nn/lib/number.f
+REQUIRE OPEN/CREATE-FILE ~nn/lib/win/io/file.f
+
+
+2VARIABLE VERSION-TIME
+0 VALUE #BUILD
+0 VALUE APP-VERSION
+0 VALUE APP-BETA
+0 VALUE APP-RC
+: build.txt S" build.txt" ;
+
+\ : S>NUM 0 0 2SWAP >NUMBER 2DROP D>S ;
+
+: S>VB ( a u -- )
+    0 0 2SWAP >NUMBER 2SWAP D>S TO APP-VERSION
+    OVER C@ [CHAR] b = 
+    IF 1 /STRING S>NUM TO APP-BETA   ELSE 
+    OVER C@ [CHAR] r = 
+    IF 1 /STRING S>NUM TO APP-RC   ELSE
+    2DROP 0 THEN THEN
+;
+
+: BUILD!
+    S" VER" GETENV IF 2DROP S" version.txt" FILE THEN S>VB  
+    build.txt ['] INCLUDED CATCH IF 1 THEN TO #BUILD
+    TIME@ VERSION-TIME 2!
+;
+
+: BUILD++
+    BASE @ >R DECIMAL
+    BUILD!
+    #BUILD 1+ TO #BUILD
+    ." Build # " #BUILD . CR
+    build.txt R/W OPEN/CREATE-FILE THROW >R
+    0. R@ RESIZE-FILE DROP
+    #BUILD N>S R@ WRITE-LINE THROW
+    R> CLOSE-FILE DROP
+    R> BASE !
+;
+
+: SVERSION ( -- a u )
+    VERSION-TIME 2@ TIME>S
+    <# HOLDS BL HOLD #BUILD S>D #S 2DROP S"  Build " HOLDS
+       APP-BETA ?DUP IF S>D #S 2DROP [CHAR] b HOLD THEN
+       APP-RC ?DUP IF S>D #S 2DROP S"  RC" HOLDS THEN
+       APP-VERSION S>D # # [CHAR] . HOLD #S #> 
+;
+

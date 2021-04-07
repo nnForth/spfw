@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<list>
+  <file name="list.xml" type="ASCII"/>
+  <!-- This is a comment. -->
+  <text>
+    <subtext lang = "'English'"
+             length = '"short&amp;sweet"' >
+      This is a file
+      to test
+      &lt;xl.f&gt;.
+    </subtext>
+  </text>
+</list>

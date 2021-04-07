@@ -1,0 +1,15 @@
+DROP TABLE IF EXIST object
+DROP TABLE IF EXIST property
+
+CREATE TABLE object (
+    object_id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, 
+    type VARCHAR
+);
+
+CREATE TABLE property (
+    property_id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    object_id INTEGER,
+    name VARCHAR,
+    value VARCHAR,
+    FOREIGN KEY (object_id) REFERENCES object(object_id) ON DELETE CASCADE
+);

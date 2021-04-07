@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Letter>
+
+  <Date>July 17, 2002</Date>
+
+  <To>
+     <FirstName>Vicky</FirstName>
+     <LastName>P</LastName>
+     <Sex>Male</Sex>
+  </To>
+
+  <Address>
+     <Line1>900 National Pkwy</Line1>
+     <Line2>Suite 105</Line2>
+     <City>Bellevue</City>
+     <State>WA</State>
+     <Zip>98007</Zip>
+     <Country>USA</Country>
+  </Address>
+
+  <Subject>ESTATE OF JOHN DOE / FILE NO. 12345.6789</Subject>
+
+  <Text>
+     Please pay the property taxes as soon as possible.
+  </Text>
+
+  <Sender>
+     <FirstName>John</FirstName>
+     <LastName>M</LastName>
+     <Title>Sr. Tax Consultant</Title>
+  </Sender>
+
+  <Sender>
+     <FirstName>Nicholas </FirstName>
+     <LastName>Nemtsev</LastName>
+     <Title>Computer Specialist</Title>
+  </Sender>
+
+</Letter>

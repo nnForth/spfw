@@ -1,0 +1,2 @@
+[assembly: AssemblyVersion("%VERSION%.%BUILD%.0")]
+[assembly: AssemblyFileVersion("%VERSION%.%BUILD%.0")]

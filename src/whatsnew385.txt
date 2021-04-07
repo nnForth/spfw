@@ -1,0 +1,22 @@
+2007-11-19 + При создании хипа потока HeapCreate вызывается с flOptions=0x00040000 (HEAP_CREATE_ENABLE_EXECUTE) для того, чтобы код во временных словарях легально мог выполняться. 
+
++ Поиск в словаре по хешу. Для реализации хеш-поиска в словарную статью добавлено дополнительное поле (-9), для ссылки на следующее слово с одинаковым значением хеш-функции (ссылка на NFA). В определении словаря добавлено новое поле - адрес хеш-таблицы. Слово со смещением -4 от начала таблицы содержит размер таблицы в словах. Новые слова:
+VECT HASH-FUNCTION
+USER CUR-WID
+1024 VALUE HASHTABLE-SIZE
+CODE NAME>H ( NFA -> NFA-9 )
+HASHTABLE@ ( wid -- a)
+HASHTABLE! ( a wid --)
+/HASHTABLE ( wid -- n)
+HASH-FUNCTION1  ( a u -- table-index )
+HKEY>INDEX  ( a u -- table-index )
+HINSERT-LINK  ( key-addr tableAddr -- )
+HINSERT-RECORD  ( key-addr -- )
+HCDR ( NFA1 -- NFA2)
+HDELETE-LINK  ( key-addr tableAddr -- )
+HDELETE-RECORD  ( key-addr -- )
+BUILD-HASHTABLE ( wid -- )
+SEARCH-HASHTABLE ( a u wid -- 0 | xt 1 | xt -1 )
+SEARCH-WORD ( c-addr u wid -- 0 | xt 1 | xt -1 )
+
+

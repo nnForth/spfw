@@ -1,0 +1,81 @@
+10 CONSTANT MAX-DEPTH
+CREATE DEPTHS MAX-DEPTH CELLS ALLOT
+VARIABLE TOTAL-ENTRIES
+VARIABLE TOTAL-LISTS
+
+: COUNT-LINKS  ( tableAddr -- n )
+    0 SWAP BEGIN @ ?DUP WHILE SWAP 1+ SWAP NAME>H REPEAT ;
+
+REQUIRE .R lib/ext/core-ext.f
+
+: ANALYZE-HASH  ( -- )
+    MAX-DEPTH 0 DO I CELLS DEPTHS + 0! LOOP
+    TOTAL-ENTRIES 0!
+    TOTAL-LISTS 0!
+    CONTEXT @ /HASHTABLE 0 DO
+        I CELLS CONTEXT @ HASHTABLE@ + COUNT-LINKS
+        DUP TOTAL-ENTRIES +!
+        DUP 0 > IF 1 TOTAL-LISTS +! THEN
+        MAX-DEPTH 1- MIN
+        1 SWAP CELLS DEPTHS + +!
+    LOOP
+    MAX-DEPTH 0 DO
+        CR I 3 .R 2 SPACES I CELLS DEPTHS + @ 5 .R
+    LOOP CR ." AVE = "
+    TOTAL-ENTRIES @ 100 TOTAL-LISTS @ */
+    S>D <# # # [CHAR] . HOLD #S #> TYPE 
+    TOTAL-ENTRIES @ . TOTAL-LISTS @ . CR
+;
+
+
+
+WINAPI: GetTickCount KERNEL32.DLL
+
+: test-seacrh ( xt )
+    >R TIMER@
+    FORTH-WORDLIST
+    BEGIN @ ?DUP WHILE
+      DUP COUNT FORTH-WORDLIST R@ EXECUTE IF DROP ELSE ." x" THEN
+      NAME>L
+    REPEAT
+    RDROP
+    TIMER@ 2SWAP DNEGATE D+ 1000 UM/MOD . DROP CR 
+;
+
+: test1
+    ." SEARCH-WORDLIST:"  ['] SEARCH-WORDLIST test-seacrh
+    S" DROP" CONTEXT @ SEARCH-HASHTABLE 2DROP 
+    ANALYZE-HASH
+    ." SEARCH-HASHTABLE:" ['] SEARCH-HASHTABLE test-seacrh
+;
+
+VARIABLE XT
+100000 VALUE search-times
+: test-seacrh2 ( xt )
+    XT !
+    TIMER@
+    search-times 0 DO S" NOTFOUNDTHEWORD" CONTEXT @ XT @ EXECUTE IF DROP THEN LOOP
+    TIMER@ 2SWAP DNEGATE D+ 1000 UM/MOD . DROP CR 
+;
+
+: test2
+    ." search NOTFOUNDTHEWORD " search-times . ." times:" CR
+    ." SEARCH-WORDLIST:"  ['] SEARCH-WORDLIST test-seacrh2
+    ." SEARCH-HASHTABLE:" ['] SEARCH-HASHTABLE test-seacrh2
+;
+
+test1
+
+: HASH2 ( addr u -- u1 )
+    0 SWAP 0 ?DO           \ addr cur-index
+        SWAP COUNT ROT +
+    LOOP NIP
+    CUR-WID @ /HASHTABLE 1- AND ;     \ assumes power of 2
+
+: test3 
+    0 CONTEXT @ HASHTABLE!
+    ['] HASH2 TO HASH-FUNCTION
+    test1
+;
+test3
+

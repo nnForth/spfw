@@ -1,0 +1,12 @@
+REQUIRE .ELAPSED ~nn/lib/timer.f
+
+: test { n -- }
+    TIMER-RESET
+    n 0 DO 2013 3 13 DAYS DROP LOOP
+    ." DAYS=" .ELAPSED CR
+    TIMER-RESET
+    n 0 DO 2013 3 13 JDAYS DROP LOOP
+    ." JDAYS=" .ELAPSED CR
+;
+
+1000000 test

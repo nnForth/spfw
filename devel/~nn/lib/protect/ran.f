@@ -1,0 +1,7 @@
+REQUIRE RAN4 ~nn/lib/ran4.f
+: SRAN START-SEQUENCE ;
+: RAN RAN4 ;
+\ REQUIRE CHOOSE ~nn/lib/random.f
+\ : SRAN START-SEQUENCE ;
+\ : RAN RANDOM DUP ;
+

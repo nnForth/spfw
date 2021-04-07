@@ -1,0 +1,8 @@
+            SEARCH-WORDLIST     SEARCH-HASHTABLE        100000 times search NOTFOUNDWORD
+
+SPF3.75      5 600                                       2 034 433
+
+SPF4.16     11 600                                       2 774 939
+
+SPF3.85     66 200               1 600                     270 063 (SEARCH-HASHTABLE)
+                                                        19 689 267 (SEARCH-WORDLIST)

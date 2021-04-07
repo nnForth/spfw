@@ -1,0 +1,12 @@
+2008-12-08 b6
+    + new macro variable %LOG-DF%.
+2008-12-05 b5
+    + -ncd, -ncf.
+2008-12-04 b4
+    + new option -g "new,chn,del";
+    + readme.rus.txt.
+    + readme.txt.
+2008-12-02 b3
+    + new command line option -l "log-line-format".
+2008-12-02 b2
+    First build.

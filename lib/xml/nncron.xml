@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+<XML_DIZ_INFO>
+<MASTER_PAD_VERSION_INFO>
+    <MASTER_PAD_VERSION>1.15</MASTER_PAD_VERSION>
+    <MASTER_PAD_INFO>Portable Application Description, or PAD for short, is a data set that is used by shareware authors to disseminate information to anyone interested in their software products. To find out more go to http://www.asp-shareware.org/pad</MASTER_PAD_INFO>
+</MASTER_PAD_VERSION_INFO>
+<Company_Info>
+        <Company_Name>Nicholas Nemtsev</Company_Name>
+        <Address_1>23 iulya 7-13</Address_1>
+        <Address_2 />
+        <City_Town>Pskov</City_Town>
+        <State_Province>PSK</State_Province>
+        <Zip_Postal_Code>180004</Zip_Postal_Code>
+        <Country>Russia</Country>
+        <Company_WebSite_URL>http://nemtsev.eserv.ru/</Company_WebSite_URL>
+<Contact_Info>
+        <Author_First_Name>Nicholas</Author_First_Name>
+        <Author_Last_Name>Nemtsev</Author_Last_Name>
+        <Author_Email>nemtsev@ellink.ru</Author_Email>
+        <Contact_First_Name>Nicholas</Contact_First_Name>
+        <Contact_Last_Name>Nemtsev</Contact_Last_Name>
+        <Contact_Email>nemtsev@ellink.ru</Contact_Email>
+    </Contact_Info>
+<Support_Info>
+        <Sales_Email>nemtsev@ellink.ru</Sales_Email>
+        <Support_Email>nemtsev@ellink.ru</Support_Email>
+        <General_Email>nemtsev@ellink.ru</General_Email>
+        <Sales_Phone>+7 8112 167996</Sales_Phone>
+        <Support_Phone>+7 8112 167996</Support_Phone>
+        <General_Phone>+7 8112 167996</General_Phone>
+        <Fax_Phone />
+    </Support_Info>
+</Company_Info>
+<Program_Info>
+        <Program_Name>nnCron</Program_Name>
+        <Program_Version>1.87</Program_Version>
+        <Program_Release_Month>05</Program_Release_Month>
+        <Program_Release_Day>07</Program_Release_Day>
+        <Program_Release_Year>2002</Program_Release_Year>
+        <Program_Cost_Dollars>25</Program_Cost_Dollars>
+        <Program_Cost_Other_Code />
+        <Program_Cost_Other />
+        <Program_Type>Shareware</Program_Type>
+        <Program_Release_Status>Major Update</Program_Release_Status>
+        <Program_Install_Support>Install and Uninstall</Program_Install_Support>
+        <Program_OS_Support>Win95,Win98,WinME,WinNT 4.x,WinXP,Windows2000</Program_OS_Support>
+        <Program_Language>English,German,Russian</Program_Language>
+<File_Info>
+        <Filename_Versioned>nncron1.exe</Filename_Versioned>
+        <Filename_Previous>nncron1.exe</Filename_Previous>
+        <Filename_Generic>nncron1.exe</Filename_Generic>
+        <Filename_Long>nncron1.exe</Filename_Long>
+        <File_Size_Bytes>363042</File_Size_Bytes>
+        <File_Size_K>355</File_Size_K>
+        <File_Size_MB>0.35</File_Size_MB>
+    </File_Info>
+<Expire_Info>
+        <Has_Expire_Info>Y</Has_Expire_Info>
+        <Expire_Count>30</Expire_Count>
+        <Expire_Based_On>Days</Expire_Based_On>
+        <Expire_Other_Info />
+        <Expire_Month />
+        <Expire_Day />
+        <Expire_Year />
+    </Expire_Info>
+        <Program_Change_Info>HotKeys, User profile loading, Keyboard and mouse emulation, File&amp;Dir operations, Horly, Daily, Montly, Weekly options, Start app as service, Regular Expressions, CD monitor, Clipboard monitor, window monitor, kill command, proc-exist</Program_Change_Info>
+        <Program_Specific_Category>Utilities</Program_Specific_Category>
+        <Program_Categories>automation, scheduler, clock, system tool</Program_Categories>
+        <Program_System_Requirements>Win 95 or higher</Program_System_Requirements>
+        <Includes_JAVA_VM>N</Includes_JAVA_VM>
+        <Includes_VB_Runtime>N</Includes_VB_Runtime>
+        <Includes_DirectX>N</Includes_DirectX>
+</Program_Info>
+<Program_Descriptions>
+<English>
+        <Keywords>scheduler, monitor, file monitor, directory monitor, clipboard monitor, window monitor, online monitor, file exist, window exist, online exist, query, wildcard, reminder, automation, automation tool, forth, forth language, as user,cron, sound</Keywords>
+        <Char_Desc_45>Scheduler and monitor with script language</Char_Desc_45>
+        <Char_Desc_80>Scheduler and monitor with powerful script language</Char_Desc_80>
+        <Char_Desc_250>nnCron is a small but very powerful scheduler and monitor.
+nnCron can run your applications (exe, bat, cmd and any registered and
+un-registered Windows&apos;s applications), run forth scripts, play sound,
+operate with files, clean directories etc.</Char_Desc_250>
+        <Char_Desc_450>nnCron is a small but very powerful scheduler and monitor.
+nnCron can run your applications (exe, bat, cmd and any registered and
+un-registered Windows&apos;s applications), run forth scripts, play sound,
+copy/rename/delete/write files, clean directories from old files etc.
+at specified time, depending on different conditions and on an event.</Char_Desc_450>
+        <Char_Desc_2000>nnCron is a small but very powerful scheduler, monitor.
+nnCron can run your applications (exe, bat, cmd and any registered and
+un-registered Windows&apos;s applications), run forth scripts, play sound,
+copy/rename/delete/write files, clean directories from old files etc.
+at specified time, depending on different conditions (presence/absence
+files, folders, windows, processes, hosts and on-line) and on an event
+(directory/file/clipboard/connection state is changed). And, if you want,
+nnCron can prompt for confirmation before starting an application. nnCron
+can close/hide/show specified windows, click on buttons and show a Message
+Box with your message. Also nnCron can Dial and Hangup. nnCron works
+as service or as an ordinary application. This program understands the
+classic unix cron table format, but its enhanced format gives more
+possibilities.</Char_Desc_2000>
+</English>
+</Program_Descriptions>
+<Web_Info>
+<Application_URLs>
+        <Application_Info_URL>http://nemtsev.eserv.ru/</Application_Info_URL>
+        <Application_Order_URL>http://shareit1.element5.com/programs.html?productid=144192&amp;language=English</Application_Order_URL>
+        <Application_Screenshot_URL>http://nemtsev.eserv.ru/nncron/nncron.gif</Application_Screenshot_URL>
+        <Application_Icon_URL>http://nemtsev.eserv.ru/nncron/nncron_ico.gif</Application_Icon_URL>
+        <Application_XML_File_URL>http://nemtsev.eserv.ru/nncron.xml</Application_XML_File_URL>
+    </Application_URLs>
+<Download_URLs>
+        <Primary_Download_URL>http://nemtsev.eserv.ru/progs/nncron1.exe</Primary_Download_URL>
+        <Secondary_Download_URL />
+        <Additional_Download_URL_1 />
+        <Additional_Download_URL_2 />
+    </Download_URLs>
+</Web_Info>
+<Permissions>
+        <Distribution_Permissions>The nnCron program is distributed as try-before-you-buy. This means:
+
+All copyrights to nnCron are exclusively owned by the author
+     - Nicholas Nemtsev.
+
+Anyone may use this software during a test period of 30 days.
+Following this test period of 30 days or less, if you wish
+to continue to use nnCron, you MUST register.</Distribution_Permissions>
+        <EULA>Once registered, the user is granted a non-exclusive license to 
+use nnCron on one computer (i.e. a single cpu), for any legal purpose, 
+at a time.  The registered nnCron software may not be rented or 
+leased, but may be permanently transferred, if the person receiving 
+it agrees to terms of this license.  If the software is an update, 
+the transfer must include the update and all previous versions. 
+
+The nnCron unregistered trial version, may be freely distributed,
+with exceptions noted below, provided the distribution package is
+not modified. No person or company may charge a fee for the
+distribution of nnCron without written permission from the copyright
+holder. The nnCron unregistered trial version may not be bundled or
+distributed with any other package without written permission of
+the copyright holder.
+
+nnCron PROGRAM IS DISTRIBUTED &quot;AS IS&quot;.  NO WARRANTY OF ANY
+KIND IS EXPRESSED OR IMPLIED.  YOU USE AT YOUR OWN RISK.
+THE AUTHOR WILL NOT BE LIABLE FOR DATA LOSS, DAMAGES, LOSS
+OF PROFITS OR ANY OTHER KIND OF LOSS WHILE USING OR MISUSING
+THIS SOFTWARE.
+
+You may not use, copy, emulate, clone, rent, lease, sell, modify,
+decompile, disassemble, otherwise reverse engineer, or transfer the
+licensed program, or any subset of the licensed program, except as 
+provided for in this agreement.  Any such unauthorized use shall 
+result in immediate and automatic termination of this license and
+may result in criminal and/or civil prosecution.
+
+All rights not expressly granted here are reserved by Nicholas Nemtsev.
+
+Installing and using nnCron signifies acceptance of these terms
+and conditions of the license.
+
+If you do not agree with the terms of this license you must remove
+nnCron files from your storage devices and cease to use the product.
+
+Thank you for using nnCron.
+
+                                      Nicholas Nemtsev</EULA>
+</Permissions>
+</XML_DIZ_INFO>

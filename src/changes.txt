@@ -1,0 +1,29 @@
+-----------------compiler/spf_read_source.f
+USER-VECT <PRE>
+
+-----------------compiler/spf_defwords.f
+: USER-BEHAVIOR
+    BEHAVIOR TlsIndex@ + @
+;
+
+-----------------spf_init.f
+Перенесено после CREATE-HEAP в слове USER-INIT
+  ['] NOOP       TO <PRE> 
+
+-----------------win/win_con_io.f
+USER <ACCEPT> 
+USER <EMIT>
+USER <CR>
+USER <TYPE>
+USER <KEY>
+USER <KEY?>
+Дополнительно изменены соответствующие слова 
+Например:
+: ACCEPT ( c-addr +n1 -- +n2 ) \ 94
+  <ACCEPT> ?@EXEC
+  H-STDIN READ-LINE THROW DROP
+;
+
+-----------------spf_forthproc_hl.f
+: ?@EXEC ( a -- ) @ ?DUP IF EXECUTE RDROP THEN ;
+

@@ -1,0 +1,8 @@
+LIBRARY WINCON
+EXPORTS
+    FindWin32Constant
+    EnumWin32Constants
+    EnumWin32ConstantValues
+
+    
+    

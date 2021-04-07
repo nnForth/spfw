@@ -1,0 +1,159 @@
+REQUIRE EVAL-SUBST ~nn/lib/subst.f
+REQUIRE OPEN/CREATE-FILE ~nn/lib/win/io/file.f
+S" ~nn/lib/log.f" INCLUDED
+S" favl.f" INCLUDED
+
+: PROG-NAME S" mondir" ;
+
+VARIABLE MON-DIR
+VARIABLE MON-FILE HERE S" mondir.txt" SZ", MON-FILE !
+VARIABLE MON-ENC 65001 MON-ENC !
+VARIABLE MON-LOG-LINE HERE MON-LOG-LINE ! S" %YYYY%-%MM%-%DD% %hh%:%mm%:%ss% [%LOG-FLAG%] %CUR-PATH%" SZ",
+VARIABLE LOG-FLAGS HERE LOG-FLAGS ! S" new,chn,del" SZ",
+VARIABLE LOG-FLAG-LIST
+VARIABLE NoChangeDir
+VARIABLE NoChangeFile
+: -i get-string S>ZALLOC MON-DIR ! ;
+: -f get-string S>ZALLOC MON-FILE ! ;
+: -enc get-number MON-ENC ! ;
+: -l get-string S>ZALLOC MON-LOG-LINE ! ;
+: -g get-string S>ZALLOC LOG-FLAGS ! ; 
+: -ncd NoChangeDir ON ;
+: -ncf NoChangeFile ON ;
+: NLOG-FLAG LOG-FLAG-LIST @ 0= IF LOG-FLAGS @AZ S" ," SPLIT LOG-FLAG-LIST ! THEN
+    LOG-FLAG-LIST NNode ?DUP IF NodeValue ASCIIZ> ELSE S" ?" THEN ;
+: monTITLE
+    >STDERR
+    S" %PROG-NAME%. V %SVERSION%" EVAL-SUBST TYPE CR
+    S" Copyright (C) %YYYY% Nicholas Nemtsev. email:nemtsev@nncron.ru" EVAL-SUBST TYPE CR 
+    >STDOUT
+;
+: HELP
+    >STDERR 
+    ." Usage: dirmon -i dirpath [-f file-list.txt] [-enc NUM] [-l log-line] [-g log-marks]" CR
+    >STDOUT ;
+    
+VARIABLE hMON-FILE
+VARIABLE xtCHANGES
+fAVL POINTER flist
+fAVL POINTER flist2
+VARIABLE LIST-OF-NEW
+VARIABLE LIST-OF-CHG
+VARIABLE LIST-OF-DEL
+2VARIABLE <LOG-FLAG>
+2VARIABLE <CUR-PATH>
+VARIABLE <CUR-FILE> 
+: LOG-FLAG <LOG-FLAG> 2@ ;
+: CUR-PATH <CUR-PATH> 2@ ;
+: FOUND-CREATION-TIME+IS-DIR FOUND-CREATION-TIME IS-DIR? IF SWAP 1 OR SWAP THEN ; 
+: DIR-SNAPSHOT 
+    MON-FILE @AZ DELETE-FILE DROP
+    MON-FILE @AZ R/W CREATE-FILE-WITH-DIRS THROW hMON-FILE !
+    OUTPUT-ENCODING @ >R
+    MON-ENC @ OUTPUT-ENCODING !
+    RECURSIVE
+    S" %MON-DIR @AZ%\*" EVAL-SUBST ( 2DUP TYPE CR) FOR-FILES
+        S" %FOUND-CREATION-TIME+IS-DIR DOUBLE>S% %FOUND-WRITE-TIME DOUBLE>S% %FOUND-RELPATH%" EVAL-SUBST
+\ 2DUP TYPE 
+        hMON-FILE @ WRITE-LINE THROW
+        xtCHANGES @ ?DUP IF EXECUTE THEN
+    ;FOR-FILES
+    R> OUTPUT-ENCODING !
+    hMON-FILE @ CLOSE-FILE DROP
+;
+
+: LOG-DF
+    <CUR-FILE> ->CLASS FileClass vDir @ 
+    IF S" d" ELSE S" f" THEN
+;
+
+: READ-FILE-LIST
+    fAVL NEW TO flist
+    INPUT-ENCODING @ >R
+    MON-ENC @ INPUT-ENCODING !
+    MON-FILE @AZ R/O OPEN-FILE-SHARED THROW hMON-FILE !
+    BEGIN PAD 512 hMON-FILE @ READ-LINE THROW WHILE
+       PAD SWAP
+       <TIB
+            get-double SWAP DUP 1 AND 0<> >R 0xFFFFFFFE AND SWAP get-double BL SKIP 1 PARSE
+            R> flist Insert
+       TIB>
+    REPEAT
+    DROP
+    R> INPUT-ENCODING !
+;
+
+FileClass POINTER file1
+fNode POINTER fnode
+
+: COMPARE-FILE
+    FOUND-CREATION-TIME FOUND-WRITE-TIME FOUND-RELPATH IS-DIR? FileClass NEW TO file1
+    file1 SELF flist Find ?DUP
+    IF
+        TO fnode
+        fnode vFile @ file1 CompareTime
+        IF
+            IS-DIR? IF NoChangeDir @ 0= ELSE NoChangeFile @ 0= THEN
+            IF fnode vFile @ LIST-OF-CHG AppendNode THEN
+        THEN
+        file1 Delete
+    ELSE
+        file1 SELF LIST-OF-NEW AppendNode
+    THEN
+\    file1 Delete
+    FOUND-CREATION-TIME FOUND-WRITE-TIME FOUND-RELPATH IS-DIR? flist2 Insert
+;
+
+: FIND-DELETED
+    [NONAME
+       DUP ->CLASS fNode vFile @ flist2 Find 0=
+       IF ->CLASS fNode vFile @ LIST-OF-DEL AppendNode ELSE DROP THEN
+    NONAME] flist endOrder
+;
+
+: PRINT-FILENAMES 
+    SWAP NLOG-FLAG <LOG-FLAG> 2!
+    [NONAME
+\        NodeValue ASCIIZ> 
+        NodeValue DUP <CUR-FILE> ! ->CLASS FileClass FileName 
+        <CUR-PATH> 2!
+        MON-LOG-LINE @AZ EVAL-SUBST TYPE CR
+    NONAME] SWAP DoList
+;
+: PRINT-CHANGES
+    OUTPUT-ENCODING @ >R
+    MON-ENC @ OUTPUT-ENCODING !
+    LIST-OF-NEW @ IF 1 LIST-OF-NEW PRINT-FILENAMES THEN
+    LIST-OF-CHG @ IF 2 LIST-OF-CHG PRINT-FILENAMES THEN
+    LIST-OF-DEL @ IF 3 LIST-OF-DEL PRINT-FILENAMES THEN
+    R> OUTPUT-ENCODING !
+;
+: FIND-CHANGES 
+    fAVL NEW TO flist2
+    ['] COMPARE-FILE xtCHANGES !
+    DIR-SNAPSHOT
+    FIND-DELETED
+    PRINT-CHANGES
+;
+: main
+    monTITLE
+    MON-DIR @ 0=  IF HELP 1 HALT THEN
+    MON-FILE @AZ FILE-EXIST? 0=
+    IF
+        \ первый запуск
+        DIR-SNAPSHOT
+    ELSE
+        READ-FILE-LIST
+        FIND-CHANGES
+    THEN
+;
+
+' main TO <MAIN>
+MAINX 0!
+' NOOP ' SPF-INI JMP
+
+DEBUG? [IF] BUILD! [ELSE] BUILD++ [THEN]
+
+S" %PROG-NAME%.exe" EVAL-SUBST SAVE
+
+BYE

@@ -1,0 +1,5 @@
+\ >NAME
+
+: >NAME  4 - DUP BEGIN 1- 2DUP COUNT + U< 0= UNTIL NIP ;
+
+   

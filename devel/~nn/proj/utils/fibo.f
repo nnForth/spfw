@@ -1,0 +1,6 @@
+: fibN ( n -- )
+    DUP 0= IF DROP 0 ELSE 
+    DUP 1 = IF DROP 1 ELSE
+    DUP 1- RECURSE SWAP 2 - RECURSE +
+    THEN THEN
+;

@@ -1,0 +1,161 @@
+spf_forthproc.f
+* C@ 
+* C!
++ B@
++ B!
+* COUNT
+* -TRAILING
+* COMPARE
+* SEARCH
+* CMOVE
+* CMOVE>
+* FILL
++ BMOVE
++ BMOVE>
++ BFILL
+* ASCIIZ>
+
+spf_defkern.f
+* _SLITERAL-CODE
+* _SLITERAL-CODE
+
+spf_forthproc_hl.f
+* CHAR+
+* CHARS
+
+win/spf_win_proc.f
+* *A -> *W
+
+win/spf_win_conv.f
++ (>UNICODE)
++ (UNICODE>)
++ INPLACE->UNICODE
++ INPLACE-UNICODE>
++ S>UNICODE
++ UNICODE>S
++ UTF8>UNICODE
++ UNICODE>UTF8
++ S>UTF8
++ UTF8>S
++ KOI8>UNICODE
++ UNICODE>KOI8
++ OEM>UNICODE
++ UNICODE>OEM
+ 
+win/spf_win_io.f
++ INPUT-ENCODING
++ OUTPUT-ENCODING
++ read>unicode
+* READ-LINE
+* WRITE-LINE
+
+win/spf_win_io.f
+* EMIT
+* TYPE
+* EKEY
+* EKEY>SCAN
+
+spf_print.f
+* HOLD
+* #>
+* PTYPE
+
+win/spf_win_module.f
+* ModuleName
+* ModuleDirName
+* +ModuleDirName
+
+compiler/spf_parser.f
+* CharAddr
++ >IN+1
+* SkipDelimiters
+* SkipWord
+* SkipUpTo
+* ParseWord
+* NextWord
+* PARSE
+* SKIP
+
+compiler/spf_read_source.f
+
+compiler/spf_compile.f
++ B,
+* COMPILE,
+* BRANCH,
+* RET,
+* LIT,
+* ?BRANCH,
+",
+S",
+
+compiler/spf_wordlist.f
+* NAME>L
++ NAME>H
+* CDR
+* ?IMMEDIATE
+* ?VOC
+* IMMEDIATE
+* VOC
+
+compiler/spf_find.f
+* SEARCH-WORDLIST
+
+compiler/spf_words.f
+
+compiler/spf_error.f
+
+compiler/spf_translate.f
+* WORD
+* HEAP-COPY
+* REQUIRE
+
+compiler/spf_defwords.f
+* HEADER
+* SMUDGE
+* NONAME
+
+compiler/spf_immed_transl.f
+
+compiler/spf_immed_lit.f
+* SLITERAL
+* C"
+* ."
+* ABORT"
+
+compiler/spf_literal.f
+* ?LITERAL1
+* ?SLITERAL1
++ (HEX-LITERAL)
+* HEX-LITERAL
+* HEX-SLITERAL
++ (LITERAL2)
+* ?LITERAL2
+* ?SLITERAL2
+
+compiler/spf_immed_control.f
+
+compiler/spf_immed_loop.f
+* DO
+* ?DO
+* LOOP
+* +LOOP
+* I
+* LEAVE
+
+win/spf_win_envir.f
+
+win/spf_win_defwords.f
++ SZ,
+* WINAPI:
+
+win/spf_win_mtask.f
+
+win/spf_win_cgi.f
+
+win/spf_pe_save.f
+* SAVE
+* OPTIONS
+
+spf_init.f
+
+done.f

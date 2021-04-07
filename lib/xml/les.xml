@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<les>
+  <contactlist>
+    <contact id="c001">
+      <name><first>Les</first><last>Kendall</last></name>
+      <email addr="Les@cybsoft.co.uk"/>
+      <company>
+        <name>LKSoft</name>
+        <address>Birmingham</address>
+        <phone>123 4567</phone>
+      </company>
+    </contact>
+    <contact id="c002">
+      <name><first>Jenny</first><last>Brien</last></name>
+      <email addr="jennybrien@bmallard.swinternet.co.uk"/>
+      <company>
+        <name>FIG UK</name>
+        <address>Ballinamallard</address>
+        <phone>123 4444</phone>
+      </company>
+    </contact>
+    <contact id="c003">
+      <name><first>Leo</first><last>Wong</last></name>
+      <email addr="hello@albany.net"/>
+      <company>
+        <name>NYSDCS</name>
+        <address>Albany</address>
+        <phone>457-7474</phone>
+      </company>
+    </contact>
+  </contactlist>
+</les>

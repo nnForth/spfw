@@ -1,0 +1,26 @@
+REQUIRE STR-SUBST ~nn/lib/string.f
+
+WINAPI: FormatMessageW KERNEL32.DLL
+
+: MAKELANGID ( p s -- langid )
+  10 LSHIFT OR
+;
+\       ((((WORD  )(s)) << 10) | (WORD  )(p))
+
+: (WIN-ERROR) { err-code lang \ EMBUF -- addr u }
+  0 0 AT EMBUF
+  lang \ LANG_NEUTRAL SUBLANG_DEFAULT MAKELANGID
+  err-code 0
+  FORMAT_MESSAGE_ALLOCATE_BUFFER FORMAT_MESSAGE_FROM_SYSTEM OR
+  FormatMessageW
+  ?DUP IF EMBUF SWAP 
+          CRLF S"  " STR-SUBST err-code F" ERROR # {x}: {s}"
+          EMBUF FREE DROP
+  ( 2-) ELSE 0 ERR err-code F" (WIN-ERROR) ({x}) ERROR # {d}" THEN   
+  ;
+
+: WIN-ERROR ( code -- a u )     LANG_NEUTRAL SUBLANG_DEFAULT MAKELANGID (WIN-ERROR) ;
+: WIN-ERROR-ENG ( code -- a u ) LANG_ENGLISH SUBLANG_ENGLISH_US MAKELANGID ( 0x0409) (WIN-ERROR) ;
+: WIN-ERROR-RUS ( code -- a u ) LANG_RUSSIAN SUBLANG_DEFAULT MAKELANGID ( 0x0419) (WIN-ERROR) ;
+
+: .WIN-ERROR ( code -- ) ?DUP IF WIN-ERROR-ENG TYPE THEN ;
