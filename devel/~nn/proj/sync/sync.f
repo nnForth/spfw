@@ -12,6 +12,7 @@ REQUIRE FILES ~nn/lib/win/io/files.f
 REQUIRE avlTree ~nn/lib/avltree.f
 S" ~nn/lib/avlprint.f" INCLUDED
 REQUIRE ?FREE ~nn/lib/tools.f
+REQUIRE MD5-MODULE ~nn/lib/encrypt/md5dll.f
 
 VARIABLE inpPATH
 VARIABLE outPATH
@@ -88,19 +89,7 @@ VARIABLE <outDIR>
 
 : outDIR
     <outDIR> @ ?DUP IF ASCIIZ> EXIT THEN
-    vIsOutVars @ 0=
-    IF
-        ?RAW outRPATH @ 0<> AND 
-        IF
-            S" %outRPATH @AZ%\%?YEAR\%%?FDATE%"
-        ELSE
-            S" %outPATH @AZ%\%?YEAR\%%?FDATE%\%?RAW\%"
-        THEN
-        EVAL-SUBST 
-    ELSE
-        ?RAW outRPATH @ 0<> AND IF outRPATH ELSE outPATH THEN 
-        @AZ EVAL-SUBST 
-    THEN
+    outPATH @AZ EVAL-SUBST 
     2DUP S>ZALLOC <outDIR> !
 ;
 
@@ -178,13 +167,14 @@ avlTree REOPEN
 VARIABLE isOkCopied
 
 
-: main 
-    1 OUTPUT-ENCODING !
-    inpPATH @ 0= IF ." input path?" EXIT THEN
-    outPATH @ 0= IF ." output path?" EXIT THEN
-    
-    outPATH @AZ S" %" SEARCH vIsOutVars ! 2DROP
-    
+
+
+: sync1 
+\ Проходим input каталог и пишем в output каталог файлы с таким же именем 
+\ но содержимое md5sum исходного файла, если в выходном каталоге файл уже
+\ существует, содержимое его не md5sum и файлы разные (md5sum), то берём
+\ файл из выходного каталого и пишем в исходный.
+\ В выходной каталог пишем файл с таким же именем и содержимое md5sum
     RECURSIVE
     S" %inpPATH @AZ%\*.*" EVAL-SUBST FOR-FILES
         outDIR0!
@@ -192,25 +182,39 @@ VARIABLE isOkCopied
         IF \ FOUND-FULLPATH TYPE CR 
             outFULLPATH EXIST? 0= FOUND-FULLPATH masks xmasks FIT-MASK? AND
             IF
-               isOkCopied 0!
-               GetTickCount
-               vTest @ 0= IF FOUND-FULLPATH outFULLPATH 
-                        vMove @ 
-                        IF
-                           outDIR FILE-EXIST? 0= IF outDIR 2DUP TYPE CREATE-DIRS . CR THEN
-                           MOVE-FILE 
-                        ELSE 0 COPY-FILE  DUP 0= isOkCopied ! THEN
-                    ELSE 0 THEN
-               outFULLPATH TYPE SPACE . SPACE 
-               GetTickCount SWAP - FOUND-SIZE DROP SWAP DUP 0= IF DROP 1 THEN / 1000 * 1024 1024 * / . ."  Mb/sec" CR
-               vTest @ 0= vMove @ 0= AND IF 
-                    vDelete @ isOkCopied @ AND IF FOUND-FULLPATH DELETE-FILE ?THROW THEN 
-                THEN
+                
+                FOUND-FULLPATH 2DUP TYPE ."    " MD5FILE THROW MD5>S TYPE CR 
+
+                \ outFULLPATH 
+\                        vMove @ 
+\                        IF
+\                           outDIR FILE-EXIST? 0= IF outDIR 2DUP TYPE CREATE-DIRS . CR THEN
+\                           MOVE-FILE 
+\                        ELSE 
+\                    0 COPY-FILE  
+                    
+                    DUP 0= isOkCopied ! 
+\                THEN
+\                ELSE 0 THEN
+\               outFULLPATH TYPE SPACE . SPACE 
+\               GetTickCount SWAP - FOUND-SIZE DROP SWAP DUP 0= IF DROP 1 THEN / 1000 * 1024 1024 * / . ."  Mb/sec" CR
+\               vTest @ 0= vMove @ 0= AND IF 
+\                    vDelete @ isOkCopied @ AND IF FOUND-FULLPATH DELETE-FILE ?THROW THEN 
+\                THEN
             
             THEN
         THEN
     ;FOR-FILES
-    vDeleteEmpty @ IF DELETE-EMPTY-DIRS THEN
+
+;
+
+
+: main 
+    1 OUTPUT-ENCODING !
+    inpPATH @ 0= IF ." input path?" EXIT THEN
+    outPATH @ 0= IF ." output path?" EXIT THEN
+
+    sync1
 ;
 
 ' main TO <MAIN>
